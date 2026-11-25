@@ -42,6 +42,8 @@ export function renderMarkdown(text) {
 const BASE = import.meta.env.BASE_URL;
 const SCORE_BASE = BASE + "score/";
 
+export const scoreUrl = (path) => SCORE_BASE + path.split("/").map(encodeURIComponent).join("/");
+
 let docReq = 0; // 請求編號，避免快速切換時舊的回應蓋掉新的
 
 export function clearDoc() {
@@ -82,9 +84,9 @@ async function loadDocFromUrl(url) {
 	if (text !== null) renderMarkdown(text);
 }
 
-export function loadDocFor(scoreFile) {
-	const mdName = scoreFile.replace(/\.(xml|musicxml|mxl)$/i, ".md");
-	return loadDocFromUrl(SCORE_BASE + encodeURIComponent(mdName));
+export function loadDocFor(scorePath) {
+	const mdPath = scorePath.replace(/\.(xml|musicxml|mxl)$/i, ".md");
+	return loadDocFromUrl(scoreUrl(mdPath));
 }
 
 export function loadWelcome() {

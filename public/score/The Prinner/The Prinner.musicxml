@@ -8,7 +8,7 @@
     <creator type="composer">Composer / arranger</creator>
     <encoding>
       <software>MuseScore Studio 4.7.6</software>
-      <encoding-date>2026-11-13</encoding-date>
+      <encoding-date>2026-11-20</encoding-date>
       <supports element="accidental" type="yes"/>
       <supports element="beam" type="yes"/>
       <supports element="print" attribute="new-page" type="yes" value="yes"/>
@@ -104,7 +104,7 @@
           <top-system-distance>170</top-system-distance>
           </system-layout>
         <staff-layout number="2">
-          <staff-distance>79.78</staff-distance>
+          <staff-distance>84.78</staff-distance>
           </staff-layout>
         </print>
       <attributes>
@@ -136,7 +136,7 @@
         <type>half</type>
         <stem>up</stem>
         <staff>1</staff>
-        <lyric number="1" default-y="-70.72" relative-y="-30">
+        <lyric number="1" default-y="-75.72" relative-y="-30">
           <syllabic>single</syllabic>
           <text>⑥</text>
           </lyric>
@@ -151,7 +151,7 @@
         <type>half</type>
         <stem>up</stem>
         <staff>1</staff>
-        <lyric number="1" default-y="-70.72" relative-y="-30">
+        <lyric number="1" default-y="-75.72" relative-y="-30">
           <syllabic>single</syllabic>
           <text>⑤</text>
           </lyric>
@@ -176,7 +176,7 @@
       <backup>
         <duration>4</duration>
         </backup>
-      <note default-x="84.39" default-y="-129.78">
+      <note default-x="84.39" default-y="-134.78">
         <pitch>
           <step>F</step>
           <octave>3</octave>
@@ -191,7 +191,7 @@
           <text>❹</text>
           </lyric>
         </note>
-      <note default-x="239.48" default-y="-134.78">
+      <note default-x="239.48" default-y="-139.78">
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -217,7 +217,7 @@
         <voice>1</voice>
         <type>whole</type>
         <staff>1</staff>
-        <lyric number="1" default-x="-0.96" default-y="-70.72" relative-y="-30">
+        <lyric number="1" default-x="-0.96" default-y="-75.72" relative-y="-30">
           <syllabic>single</syllabic>
           <text>④</text>
           </lyric>
@@ -250,11 +250,15 @@
         <type>half</type>
         <stem>down</stem>
         <staff>1</staff>
+        <lyric number="1" default-y="-75.72" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>(⑦)</text>
+          </lyric>
         </note>
       <backup>
         <duration>4</duration>
         </backup>
-      <note default-x="12.5" default-y="-139.78">
+      <note default-x="12.5" default-y="-144.78">
         <pitch>
           <step>D</step>
           <octave>3</octave>
@@ -279,7 +283,7 @@
         <voice>1</voice>
         <type>whole</type>
         <staff>1</staff>
-        <lyric number="1" default-x="-0.96" default-y="-70.72" relative-y="-30">
+        <lyric number="1" default-x="-0.96" default-y="-75.72" relative-y="-30">
           <syllabic>single</syllabic>
           <text>③</text>
           </lyric>
@@ -300,7 +304,7 @@
       <backup>
         <duration>4</duration>
         </backup>
-      <note default-x="12.5" default-y="-144.78">
+      <note default-x="12.5" default-y="-149.78">
         <pitch>
           <step>C</step>
           <octave>3</octave>

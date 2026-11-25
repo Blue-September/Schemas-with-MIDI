@@ -1,9 +1,29 @@
 [
-  "K.545.musicxml",
-  "monte - christmas.musicxml",
-  "roma_prinner.musicxml",
-  "The Fonte.musicxml",
-  "The Monte.musicxml",
-  "The prinner.musicxml",
-  "The Romanesca.musicxml"
+  {
+    "name": "The Fonte",
+    "files": [
+      "The Fonte/The Fonte.musicxml"
+    ]
+  },
+  {
+    "name": "The Monte",
+    "files": [
+      "The Monte/monte - christmas.musicxml",
+      "The Monte/The Monte.musicxml"
+    ]
+  },
+  {
+    "name": "The Prinner",
+    "files": [
+      "The Prinner/K.545.musicxml",
+      "The Prinner/The Prinner.musicxml"
+    ]
+  },
+  {
+    "name": "The Romanesca",
+    "files": [
+      "The Romanesca/roma_prinner.musicxml",
+      "The Romanesca/The Romanesca.musicxml"
+    ]
+  }
 ]

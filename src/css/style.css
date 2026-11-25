@@ -81,10 +81,47 @@ body.nav-collapsed #nav {
 	background: rgba(176, 241, 156, 0.95); /* 滑鼠移上去時更不透明 */
 }
 
-#scoreList {
+#scoreList details {
+	margin-bottom: 4px;
+}
+
+#scoreList summary {
+	padding: 8px 10px;
+	border-radius: 6px;
+	font-weight: bold;
+	cursor: pointer;
+	list-style: none;
+	user-select: none;
+}
+
+#scoreList summary::-webkit-details-marker {
+	display: none;
+}
+
+#scoreList summary::before {
+	content: "▸";
+	display: inline-block;
+	width: 1.2em;
+	transition: transform 0.15s;
+}
+
+#scoreList details[open] > summary::before {
+	transform: rotate(90deg);
+}
+
+#scoreList summary:hover {
+	background: rgba(255, 255, 255, 0.6);
+}
+
+/* 選中的樂譜所在的資料夾，標題變色，收起來時也看得出在哪一組 */
+#scoreList details:has(button.active) > summary {
+	color: #1a6fd1;
+}
+
+#scoreList ul {
 	list-style: none;
 	margin: 0;
-	padding: 0;
+	padding: 0 0 0 14px;
 }
 
 #scoreList button {

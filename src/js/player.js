@@ -24,6 +24,7 @@ function solidToHollow(text) {
 }
 
 const LEAD_MS = 2000; // 提前多少毫秒顯示指示器：1秒
+const LINGER_MS = 2000; // 音符響了之後，數字再留多久
 
 export class Player {
 	// _INIT_
@@ -45,6 +46,8 @@ export class Player {
 		this.playStartTimestamp = 0; // performance.now() 記錄的實際開始時間
 		this.playFromTime = 0; // 這次播放是從歌曲的第幾拍開始的
 		this.curCursorTime = 0;
+
+		this.indOwner = new Map(); // pitch -> 目前掛在這個鍵上的音符
 
 		// 按鈕
 		this.playBtn = document.getElementById("playBtn");
@@ -101,9 +104,8 @@ export class Player {
 	getOSMDInfo() {
 		this.cursors = this.osmd.cursors;
 		this.baseBpm = this.osmd.Sheet.SourceMeasures[0].tempoInBPM;
-		this.setSpeed(1);
-		this.bpmSlider.value = 1;
 		this.timeSignature = this.osmd.sheet.sourceMeasures[0].activeTimeSignature.realValue;
+		this.setSpeed(Number(this.bpmSlider.value));
 	}
 
 	//===============
@@ -149,6 +151,8 @@ export class Player {
 			for (const VoiceEntries of cursor.iterator.currentVoiceEntries) {
 				const hand = VoiceEntries.ParentSourceStaffEntry.ParentStaff.Id === 1 ? "R" : "L";
 
+				const lowest = Math.min(...VoiceEntries.notes.filter((n) => !n.isRestFlag).map((n) => n.halfTone + 12));
+
 				for (const note of VoiceEntries.notes) {
 					let pitch = 0;
 					if (!note.isRestFlag) pitch = note.halfTone + 12;
@@ -162,6 +166,7 @@ export class Player {
 					let lyrics = VoiceEntries.lyricsEntries;
 					if (lyrics.nElements > 0) lyrics = lyrics.table.$$s1.value.text;
 					else lyrics = false;
+					if (lyrics && pitch !== lowest) lyrics = false;
 
 					if (note.tie) {
 						if (tieNote.length == 0) tieNote.push([pitch, time, dur, lyrics, hand]);
@@ -284,16 +289,26 @@ export class Player {
 			let text;
 			if (note.pitch != 0) {
 				if (note.lyrics) text = solidToHollow(note.lyrics);
+
 				const showTimer = setTimeout(
 					() => {
+						this.indOwner.set(note.pitch, note);
 						setIndicator(note.pitch, text, note.hand);
 					},
 					Math.max(0, delta - LEAD_MS),
 				);
 
-				const hideTimer = setTimeout(() => {
-					clearIndicator(note.pitch);
-				}, delta);
+				// 有數字的才多留一段時間，其他音符維持彈下去就清掉
+				const hideTimer = setTimeout(
+					() => {
+						// 同一個鍵若已經被後面的音符接手，就不要清掉它的提示
+						if (this.indOwner.get(note.pitch) === note) {
+							clearIndicator(note.pitch);
+							this.indOwner.delete(note.pitch);
+						}
+					},
+					delta + (note.lyrics ? LINGER_MS : 0),
+				);
 
 				this.timers.push(showTimer, hideTimer);
 			}
@@ -318,7 +333,7 @@ export class Player {
 					if (note.pitch == 0 || usedString) return;
 					stopNote(note.pitch, CH.PIANO);
 				},
-				delta + note.dur * 1000 * bps,
+				delta + note.dur * 1000 * bps - 70, // 回彈
 			);
 
 			this.timers.push(onTimer, offTimer);
@@ -419,6 +434,7 @@ export class Player {
 		clearAllIndicators();
 
 		this.resetStep();
+		this.indOwner.clear();
 
 		// ALL note off
 		for (let i = 0; i < 128; i++) {
