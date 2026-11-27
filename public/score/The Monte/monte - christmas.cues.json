@@ -1,0 +1,5 @@
+[
+	{ "at": 0, "from": 1, "count": 2, "hide": 3 },
+	{ "at": 3, "from": 3, "count": 2, "hide": 5 },
+	{ "at": 5, "from": 5, "count": 2, "hide": 7 }
+]

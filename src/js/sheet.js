@@ -3,6 +3,7 @@ import { Player } from "./player.js";
 
 let player;
 let osmd;
+let pendingCues = [];
 
 function loadScore(data) {
 	// 清掉舊的 player 和舊的譜面
@@ -33,6 +34,7 @@ function loadScore(data) {
 		osmd.setOptions({ cursorsOptions: cursorsOptions });
 		osmd.enableOrDisableCursors(true);
 		player = new Player(osmd);
+		player.setCues(pendingCues);
 		player.getOSMDInfo();
 		player.parserOSMDcursor();
 		player.showStepHint(); // 新增：亮出第 0 步
@@ -40,7 +42,20 @@ function loadScore(data) {
 	});
 }
 
+async function fetchCues(url) {
+	try {
+		const res = await fetch(url);
+		if (!res.ok) return [];
+		const data = await res.json(); // 不存在時 dev server 回 HTML，這裡會丟錯被接住
+		return Array.isArray(data) ? data : [];
+	} catch {
+		return [];
+	}
+}
+
 export function handleFileSelect(evt) {
+	pendingCues = [];
+
 	var file = evt.target.files[0];
 	var reader = new FileReader();
 	reader.onload = (e) => loadScore(e.target.result);
@@ -50,6 +65,8 @@ export function handleFileSelect(evt) {
 }
 
 export async function loadScoreFromUrl(url) {
+	pendingCues = await fetchCues(url.replace(/\.(xml|musicxml|mxl)$/i, ".cues.json"));
+
 	const res = await fetch(url);
 	if (/\.mxl$/i.test(url)) {
 		// mxl 是 zip，要轉成 binary string 給 OSMD

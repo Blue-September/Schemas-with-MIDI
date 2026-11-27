@@ -120,3 +120,51 @@ export function clearIndicator(note) {
 export function clearAllIndicators() {
 	labelMap.forEach((_, note) => clearIndicator(note));
 }
+
+const fxLayer = document.getElementById("fxLayer");
+const fxTimers = new Set();
+
+const FX_MAX_H = 200; // 色塊最高 (px)
+const FX_RISE = 100; // 放開後再往上飄多少 (px)
+const FX_FADE_MS = 1200; // 淡出時間
+
+// holdMs：按住多久；fullPx：按住期間「理想」長度（超過 FX_MAX_H 會被限制）
+export function fxPlay(note, hand, holdMs, fullPx) {
+	const key = keyMap.get(note);
+	if (!key || fullPx <= 0) return;
+
+	const r = key.getBoundingClientRect(); // 所有琴鍵上緣在同一條線上
+	const capPx = Math.min(fullPx, FX_MAX_H);
+	const growMs = holdMs * (capPx / fullPx); // 長到上限就停，成長速度固定
+
+	const bar = document.createElement("div");
+	bar.className = "fx-bar fx-" + hand;
+	bar.style.left = r.left + "px";
+	bar.style.width = r.width + "px";
+	bar.style.bottom = window.innerHeight - r.top + "px";
+	bar.style.height = "0px";
+	bar.style.transition = `height ${growMs}ms linear, ` + `transform ${FX_FADE_MS}ms ease-out, opacity ${FX_FADE_MS}ms ease-out`;
+	fxLayer.appendChild(bar);
+
+	void bar.offsetHeight; // 強制 reflow，後面的改動才會有動畫
+	bar.style.height = capPx + "px";
+
+	// 放開：整塊往上飄並淡出，之後移除
+	const t1 = setTimeout(() => {
+		fxTimers.delete(t1);
+		bar.style.transform = `translateY(-${FX_RISE}px)`;
+		bar.style.opacity = "0";
+		const t2 = setTimeout(() => {
+			fxTimers.delete(t2);
+			bar.remove();
+		}, FX_FADE_MS + 50);
+		fxTimers.add(t2);
+	}, holdMs);
+	fxTimers.add(t1);
+}
+
+export function fxClear() {
+	fxTimers.forEach(clearTimeout);
+	fxTimers.clear();
+	fxLayer.innerHTML = "";
+}

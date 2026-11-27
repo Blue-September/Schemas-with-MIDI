@@ -26,8 +26,15 @@
 			<input type="file" id="File" accept=".xml, .musicxml, .mxl" />
 			<button id="playBtn">Play</button>
 			<button id="stopBtn">Stop</button>
-			<button id="nextBtn">Next</button>
 			<button id="stepBtn">Step</button>
+
+			<label>
+				數字顯示
+				<select id="hintModeSel">
+					<option value="rolling">滾動</option>
+					<option value="cue">區段</option>
+				</select>
+			</label>
 
 			<label>
 				<input type="checkbox" id="emphasisCb" />
@@ -66,8 +73,8 @@
 		</div>
 
 		<div id="piano"></div>
+		<div id="fxLayer"></div>
 
 		<script type="module" src="src/js/main.js"></script>
-		<script></script>
 	</body>
 </html>

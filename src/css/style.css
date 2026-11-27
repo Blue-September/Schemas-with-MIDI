@@ -280,6 +280,8 @@ body.dragging {
 	--hintL-black: #3f8f2a;
 	--labelR: #1a6fd1;
 	--labelL: #2a9d3a;
+	--fxR: 26, 111, 209;
+	--fxL: 42, 157, 58;
 }
 
 /* 沒勾選：單色 */
@@ -290,6 +292,8 @@ body:not(.hint-color) {
 	--hintL-black: #555;
 	--labelR: #222;
 	--labelL: #222;
+	--fxR: 70, 84, 100;
+	--fxL: 70, 84, 100;
 }
 
 /* key label (indicator) */
@@ -302,11 +306,12 @@ body:not(.hint-color) {
 	position: absolute;
 	left: 50%;
 	transform: translateX(-50%);
+	text-align: center;
 	bottom: 6px;
 	font-size: 18px;
-	line-height: 1;
+	line-height: 1.15;
 	pointer-events: none;
-	white-space: nowrap;
+	white-space: pre;
 	overflow: visible;
 	opacity: 0;
 	transition: opacity 0.1s;
@@ -360,4 +365,28 @@ body:not(.hint-color) {
 
 .black-key.leftActive {
 	background: #55ff33;
+}
+
+#fxLayer {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 15; /* 在樂譜上面、導覽列（20）下面 */
+}
+
+.fx-bar {
+	position: absolute;
+	box-sizing: border-box;
+	border-radius: 4px 4px 0 0;
+	opacity: 1;
+	transform: translateY(0);
+	background: linear-gradient(to top, rgba(var(--c), 0.75), rgba(var(--c), 0.15));
+	box-shadow: 0 0 8px rgba(var(--c), 0.45);
+}
+
+.fx-R {
+	--c: var(--fxR);
+}
+.fx-L {
+	--c: var(--fxL);
 }

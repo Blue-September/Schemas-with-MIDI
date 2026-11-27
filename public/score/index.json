@@ -1,8 +1,20 @@
 [
   {
+    "name": "The DoReMi",
+    "files": [
+      "The DoReMi/The Do-Re-Mi.mxl"
+    ]
+  },
+  {
     "name": "The Fonte",
     "files": [
       "The Fonte/The Fonte.musicxml"
+    ]
+  },
+  {
+    "name": "The Meyer",
+    "files": [
+      "The Meyer/The Meyer.mxl"
     ]
   },
   {
@@ -20,10 +32,22 @@
     ]
   },
   {
+    "name": "The Quiescenza",
+    "files": [
+      "The Quiescenza/The Quiescenza.mxl"
+    ]
+  },
+  {
     "name": "The Romanesca",
     "files": [
       "The Romanesca/roma_prinner.musicxml",
       "The Romanesca/The Romanesca.musicxml"
+    ]
+  },
+  {
+    "name": "The Sol-Fa-Mi",
+    "files": [
+      "The Sol-Fa-Mi/The Sol-Fa-Mi.mxl"
     ]
   }
 ]

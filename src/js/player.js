@@ -1,4 +1,4 @@
-import { playNote, stopNote, setIndicator, clearIndicator, clearAllIndicators } from "./piano.js";
+import { playNote, stopNote, setIndicator, clearIndicator, clearAllIndicators, fxPlay, fxClear } from "./piano.js";
 import { click, CH } from "./synth.js";
 
 const STRING_CH = { R: CH.VIOLIN, L: CH.VIOLA };
@@ -7,6 +7,8 @@ const ALL_CH = Object.values(CH); // [0, 1, 2]
 const VEL_NORMAL = 96; // 沒勾選時所有音符
 const VEL_LOUD = 100; // 勾選後：有數字（MIDI velocity 上限 127）
 const VEL_SOFT = 40; // 勾選後：沒數字
+
+const FX_PX_PER_BEAT = 60; // 每拍的色塊長度 (px)
 
 // 把各種 Unicode 數字轉成一般 0-9
 const SOLID_TO_HOLLOW = {
@@ -69,15 +71,6 @@ export class Player {
 			opt,
 		);
 
-		this.nextBtn = document.getElementById("nextBtn");
-		this.nextBtn.addEventListener(
-			"click",
-			() => {
-				this.cursorNext();
-			},
-			opt,
-		);
-
 		this.stepIndex = 0; // 下一個要播的 step
 		this.stepHeld = []; // 目前按住中的音符
 		this.stepBtn = document.getElementById("stepBtn");
@@ -99,6 +92,11 @@ export class Player {
 		this.metroCb = document.getElementById("metroCb");
 		this.totalBeats = 0;
 		this.pickupBeats = 0; // 弱起長度（單位：四分音符拍）
+
+		this.hintModeSel = document.getElementById("hintModeSel");
+		this.cues = [];
+		this.measures = []; // [{ num, start }]：譜上的小節號、起點（拍）
+		this.indOwner = new Map(); // 之前已經有就不用重複
 	}
 
 	getOSMDInfo() {
@@ -135,6 +133,7 @@ export class Player {
 		let firstMeasureLen = null;
 
 		this.playbackData = [];
+		this.measures = [];
 
 		while (!cursor.iterator.EndReached) {
 			// 換小節：起點 += 上一小節的實際長度
@@ -146,6 +145,7 @@ export class Player {
 				}
 				curMeasure = m;
 				measureEnd = 0;
+				this.measures.push({ num: Number(m.MeasureNumberXML), start: measureStart * 4 });
 			}
 
 			for (const VoiceEntries of cursor.iterator.currentVoiceEntries) {
@@ -205,6 +205,60 @@ export class Player {
 	//===================================
 	// Playback & Cursors Control
 	//===================================
+
+	setCues(arr) {
+		this.cues = arr ?? [];
+	}
+
+	measureBeat(num) {
+		return this.measures.find((m) => m.num === num)?.start ?? null;
+	}
+
+	scheduleCues(fromTime, bps) {
+		for (const cue of this.cues) {
+			const showT = this.measureBeat(cue.at);
+			if (showT == null) continue;
+			const hideT = this.measureBeat(cue.hide) ?? this.totalBeats;
+			if (hideT <= fromTime) continue; // 從中間開始播時，已結束的 cue 略過
+
+			const from = cue.from ?? cue.at;
+			const first = this.measureBeat(from);
+			const last = this.measureBeat(from + cue.count) ?? this.totalBeats;
+			if (first == null) continue;
+
+			// 每個鍵在範圍內的數字（依時間順序）
+			const byKey = new Map();
+			for (const n of this.playbackData) {
+				if (n.pitch == 0 || !n.lyrics || n.time < first || n.time >= last) continue;
+				if (!byKey.has(n.pitch)) byKey.set(n.pitch, { hand: n.hand, texts: [] });
+				byKey.get(n.pitch).texts.push(solidToHollow(n.lyrics));
+			}
+
+			const showTimer = setTimeout(
+				() => {
+					byKey.forEach((v, pitch) => {
+						this.indOwner.set(pitch, cue);
+						setIndicator(pitch, [...new Set(v.texts)].join("\n"), v.hand);
+					});
+				},
+				Math.max(0, showT - fromTime) * 1000 * bps,
+			);
+
+			const hideTimer = setTimeout(
+				() => {
+					byKey.forEach((_, pitch) => {
+						if (this.indOwner.get(pitch) === cue) {
+							clearIndicator(pitch);
+							this.indOwner.delete(pitch);
+						}
+					});
+				},
+				(hideT - fromTime) * 1000 * bps,
+			);
+
+			this.timers.push(showTimer, hideTimer);
+		}
+	}
 
 	getCurrentSongTime() {
 		if (!this.isPlaying) return this.curCursorTime;
@@ -277,6 +331,8 @@ export class Player {
 		// 只排程「時間點 >= fromTime」的音符
 		const remainingNotes = this.playbackData.filter((note) => note.time >= fromTime);
 
+		const cueMode = this.hintModeSel.value === "cue";
+
 		remainingNotes.forEach((note) => {
 			const delta = (note.time - fromTime) * 1000 * bps;
 
@@ -287,7 +343,7 @@ export class Player {
 
 			// 指示器：提前顯示，音符開始時清掉
 			let text;
-			if (note.pitch != 0) {
+			if (!cueMode && note.pitch != 0) {
 				if (note.lyrics) text = solidToHollow(note.lyrics);
 
 				const showTimer = setTimeout(
@@ -318,6 +374,11 @@ export class Player {
 				if (note.pitch != 0) {
 					usedString = isNum && this.emphasisCb.checked;
 					playNote(note.pitch, this.noteVelocity(note), note.hand, usedString ? stringCh : CH.PIANO);
+
+					if (isNum) {
+						const durBeats = usedString ? holdTo - note.time : note.dur;
+						fxPlay(note.pitch, note.hand, durBeats * bps * 1000, durBeats * FX_PX_PER_BEAT);
+					}
 				}
 
 				// 時間點改變才前進一格（同時間的和弦、雙手只動一次，休止也算）
@@ -364,6 +425,7 @@ export class Player {
 			);
 			this.timers.push(t);
 		}
+		if (cueMode) this.scheduleCues(fromTime, bps);
 
 		const endTimer = setTimeout(
 			() => {
@@ -432,7 +494,7 @@ export class Player {
 		this.curCursorTime = 0;
 
 		clearAllIndicators();
-
+		fxClear();
 		this.resetStep();
 		this.indOwner.clear();
 
