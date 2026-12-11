@@ -1,0 +1,43 @@
+[
+	{
+		"family": "Prinner",
+		"fragments": [
+			{
+				"id": "prinner1",
+				"name": "Basic Prinner",
+				"beats": 4,
+				"notes": [
+					{ "t": 0, "dur": 2.5, "deg": 1, "oct": 0, "hand": "R" },
+					{ "t": 0, "dur": 1, "deg": 6, "oct": 0, "hand": "R" },
+					{ "t": 1, "dur": 1, "deg": 5, "oct": 0, "hand": "R" },
+					{ "t": 2, "dur": 1, "deg": 4, "oct": 0, "hand": "R" },
+					{ "t": 2.5, "dur": 0.5, "deg": 7, "oct": -1, "hand": "R" },
+					{ "t": 3, "dur": 1, "deg": 1, "oct": 0, "hand": "R" },
+					{ "t": 3, "dur": 1, "deg": 3, "oct": 0, "hand": "R" },
+					{ "t": 0, "dur": 1, "deg": 4, "oct": -1, "hand": "L" },
+					{ "t": 1, "dur": 1, "deg": 3, "oct": -1, "hand": "L" },
+					{ "t": 2, "dur": 1, "deg": 2, "oct": -1, "hand": "L" },
+					{ "t": 3, "dur": 1, "deg": 1, "oct": -1, "hand": "L" }
+				]
+			},
+			{
+				"id": "prinner2",
+				"name": "Basic Prinner2",
+				"beats": 4,
+				"notes": [
+					{ "t": 0, "dur": 2.5, "deg": 1, "oct": 0, "hand": "R" },
+					{ "t": 0, "dur": 1, "deg": 6, "oct": 0, "hand": "R" },
+					{ "t": 1, "dur": 1, "deg": 5, "oct": 0, "hand": "R" },
+					{ "t": 2, "dur": 1, "deg": 4, "oct": 0, "hand": "R" },
+					{ "t": 2.5, "dur": 0.5, "deg": 7, "oct": -1, "hand": "R" },
+					{ "t": 3, "dur": 1, "deg": 1, "oct": 0, "hand": "R" },
+					{ "t": 3, "dur": 1, "deg": 3, "oct": 0, "hand": "R" },
+					{ "t": 0, "dur": 1, "deg": 4, "oct": -1, "hand": "L" },
+					{ "t": 1, "dur": 1, "deg": 3, "oct": -1, "hand": "L" },
+					{ "t": 2, "dur": 1, "deg": 2, "oct": -1, "hand": "L" },
+					{ "t": 3, "dur": 1, "deg": 1, "oct": -1, "hand": "L" }
+				]
+			}
+		]
+	}
+]

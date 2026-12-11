@@ -4,6 +4,7 @@ import { initMIDI } from "./midi.js";
 import { initKeyboard } from "./keyboard.js";
 import { handleFileSelect, loadScoreFromUrl } from "./sheet.js";
 import { loadDocFor, clearDoc, loadWelcome, scoreUrl } from "./layout.js";
+import { setView } from "./views.js";
 
 // piano
 await initSynth();
@@ -35,6 +36,7 @@ const SCORE_BASE = import.meta.env.BASE_URL + "score/";
 const scoreList = document.getElementById("scoreList");
 
 function selectScore(path, btn) {
+	setView("score");
 	scoreList.querySelector(".active")?.classList.remove("active");
 	btn.classList.add("active");
 

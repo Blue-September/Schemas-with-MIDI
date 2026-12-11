@@ -70,6 +70,9 @@ body.nav-collapsed #nav {
 	backdrop-filter: blur(6px); /* 後面的譜面會模糊，內容比較好讀 */
 	border-right: 1px solid rgba(0, 0, 0, 0.15);
 	visibility: visible;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
 	transition:
 		background 0.2s,
 		transform 0.25s,
@@ -78,6 +81,24 @@ body.nav-collapsed #nav {
 
 #nav:hover {
 	background: rgba(176, 241, 156, 0.95); /* 滑鼠移上去時更不透明 */
+}
+
+#scoreList {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+}
+
+#navFooter {
+	flex: none;
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+#viewToggle {
+	width: 100%;
+	padding: 8px 10px;
 }
 
 #scoreList details {

@@ -21,42 +21,48 @@
 		<div class="top-panel">
 			<button id="midiBtn">Enable MIDI</button>
 			<span id="midiStatus">No MIDI</span>
-			<input type="file" id="File" accept=".xml, .musicxml, .mxl" />
-			<button id="playBtn">Play</button>
-			<button id="stopBtn">Stop</button>
-			<button id="stepBtn">Step</button>
 
-			<label>
-				<input type="checkbox" id="emphasisCb" />
-				強調數字音符
-			</label>
+			<div class="score-only">
+				<button id="playBtn">Play</button>
+				<button id="stopBtn">Stop</button>
+				<button id="stepBtn">Step</button>
+				<input type="file" id="File" accept=".xml, .musicxml, .mxl" />
 
-			<label>
-				<input type="checkbox" id="hintColorCb" />
-				指示器顏色
-			</label>
+				<label>
+					<input type="checkbox" id="emphasisCb" />
+					Emphasis
+				</label>
 
-			<label>
-				<input type="checkbox" id="metroCb" />
-				Metronome
-			</label>
+				<label>
+					<input type="checkbox" id="hintColorCb" />
+					Left/right hand colors
+				</label>
 
-			<div class="bpm-control">
-				<label for="bpmSlider">Speed: <span id="bpmValue">1.00x</span></label>
-				<input type="range" id="bpmSlider" min="0.25" max="2" value="1" step="0.05" />
+				<label>
+					<input type="checkbox" id="metroCb" />
+					Metronome
+				</label>
+
+				<div class="bpm-control">
+					<label for="bpmSlider">Speed: <span id="bpmValue">1.00x</span></label>
+					<input type="range" id="bpmSlider" min="0.25" max="2" value="1" step="0.05" />
+				</div>
+
+				<span class="zoom-control">
+					Sheet
+					<button id="zoomOut" aria-label="Zoom out">−</button>
+					<span id="zoomValue">100%</span>
+					<button id="zoomIn" aria-label="Zoom in">+</button>
+				</span>
 			</div>
-
-			<span class="zoom-control">
-				Sheet
-				<button id="zoomOut" aria-label="Zoom out">−</button>
-				<span id="zoomValue">100%</span>
-				<button id="zoomIn" aria-label="Zoom in">+</button>
-			</span>
 		</div>
 
 		<div id="main">
 			<nav id="nav">
 				<div id="scoreList"></div>
+				<div id="navFooter">
+					<button id="viewToggle">Puzzle</button>
+				</div>
 			</nav>
 			<button id="navToggle">☰</button>
 			<button id="docToggle" aria-label="Open README" aria-expanded="false" aria-controls="docPane">
@@ -71,6 +77,32 @@
 			<div id="workspace">
 				<div id="osmdContainer"></div>
 			</div>
+
+			<section id="puzzleView">
+				<aside id="puzzleBank">
+					<h2>Fragments</h2>
+					<div id="bankList"></div>
+				</aside>
+
+				<div id="puzzleMain">
+					<div id="puzzleBar">
+						<button id="puzzlePlay">Play</button>
+						<button id="puzzleStop">Stop</button>
+						<button id="puzzleClear">Clear</button>
+						<label
+							>Key
+							<select id="puzzleKey"></select
+						></label>
+						<label>
+							Tempo
+							<input type="range" id="puzzleTempo" min="40" max="200" value="90" />
+							<span id="puzzleTempoVal">90</span> BPM
+						</label>
+						<label><input type="checkbox" id="puzzleLoop" /> Loop</label>
+					</div>
+					<div id="puzzleTrack"></div>
+				</div>
+			</section>
 
 			<aside id="docPane">
 				<div id="docTools">

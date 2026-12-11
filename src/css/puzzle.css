@@ -1,0 +1,115 @@
+.score-only {
+	display: contents;
+}
+body.view-puzzle .score-only {
+	display: none;
+}
+
+#puzzleView {
+	position: absolute;
+	inset: 0;
+	z-index: 12;
+	display: none;
+	box-sizing: border-box;
+	padding: 44px 16px 16px; /* 上方讓出 ☰ 按鈕 */
+	gap: 16px;
+	background: #f4f6fb;
+	color: #222;
+}
+
+body.view-puzzle #puzzleView {
+	display: flex;
+}
+
+/* 拼圖畫面不用 README */
+body.view-puzzle #docToggle,
+body.view-puzzle #docPane {
+	display: none;
+}
+
+#puzzleBank {
+	flex: 0 0 260px;
+	overflow-y: auto;
+}
+
+#puzzleBank h2,
+#puzzleBank h3 {
+	margin: 0 0 8px;
+	font-size: 14px;
+}
+
+#puzzleBank h3 {
+	margin-top: 14px;
+}
+
+#puzzleMain {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	overflow-y: auto;
+}
+
+#puzzleBar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+#puzzleTrack {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	gap: 8px;
+	min-height: 140px;
+	padding: 12px;
+	box-sizing: border-box;
+	border: 2px dashed #b9c0d4;
+	border-radius: 10px;
+	background: #fff;
+}
+
+#puzzleTrack:empty::before {
+	content: "Click a fragment on the left to add it here.";
+	color: #8a92a8;
+}
+
+.frag,
+.tile {
+	display: block;
+	text-align: left;
+	font: inherit;
+	color: #222;
+	cursor: pointer;
+	padding: 8px 10px;
+	border-radius: 8px;
+	border: 1px solid hsl(var(--hue) 45% 60%);
+	background: hsl(var(--hue) 70% 92%);
+}
+
+.frag {
+	width: 100%;
+	margin-bottom: 6px;
+}
+
+.frag:hover,
+.tile:hover {
+	background: hsl(var(--hue) 70% 86%);
+}
+
+.card-name {
+	font-weight: bold;
+	margin-bottom: 4px;
+}
+
+.card-line {
+	font-size: 15px;
+	letter-spacing: 0.08em;
+	white-space: nowrap;
+}
+
+.tile.playing {
+	outline: 3px solid #3399ff;
+}
