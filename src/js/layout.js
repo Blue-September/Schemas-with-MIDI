@@ -1,38 +1,48 @@
 import { marked } from "marked";
 import DOMPurify from "dompurify";
 
-const workspace = document.getElementById("workspace");
-const splitter = document.getElementById("splitter");
 const docContent = document.getElementById("docContent");
 
 document.getElementById("navToggle").addEventListener("click", () => {
 	document.body.classList.toggle("nav-collapsed");
 });
+// --- popup ---
+const docToggle = document.getElementById("docToggle");
 
-// ---- 分界線拖曳 ----
-const saved = localStorage.getItem("splitRatio");
-if (saved) workspace.style.setProperty("--left-w", saved + "%");
+function setDocOpen(open) {
+	document.body.classList.toggle("doc-open", open);
+	docToggle.setAttribute("aria-expanded", String(open));
+	docToggle.setAttribute("aria-label", open ? "Close README" : "Open README");
+	docToggle.textContent = open ? "✕" : "💡";
+}
 
-splitter.addEventListener("pointerdown", (e) => {
-	splitter.setPointerCapture(e.pointerId); // 滑鼠移出分界線也持續收到事件
-	document.body.classList.add("dragging");
+docToggle.addEventListener("click", () => setDocOpen(!document.body.classList.contains("doc-open")));
+
+window.addEventListener("keydown", (e) => {
+	if (e.key === "Escape") setDocOpen(false);
 });
 
-splitter.addEventListener("pointermove", (e) => {
-	if (!splitter.hasPointerCapture(e.pointerId)) return;
-	const rect = workspace.getBoundingClientRect();
-	let ratio = ((e.clientX - rect.left) / rect.width) * 100;
-	ratio = Math.min(80, Math.max(20, ratio)); // 限制 20% ~ 80%
-	workspace.style.setProperty("--left-w", ratio + "%");
-	splitter.dataset.ratio = ratio;
-});
+// 第一次造訪：自動開一次，之後記住已經看過
+if (!localStorage.getItem("readmeSeen")) {
+	setDocOpen(true);
+	localStorage.setItem("readmeSeen", "1");
+}
 
-splitter.addEventListener("pointerup", (e) => {
-	splitter.releasePointerCapture(e.pointerId);
-	document.body.classList.remove("dragging");
-	if (splitter.dataset.ratio) localStorage.setItem("splitRatio", splitter.dataset.ratio);
-	window.osmd?.render(); // 樂譜寬度變了，放開後重新排版
+// ++--
+let docFont = Number(localStorage.getItem("docFont")) || 15;
+function applyDocFont() {
+	docContent.style.setProperty("--doc-font", docFont + "px");
+	localStorage.setItem("docFont", String(docFont));
+}
+document.getElementById("docFontDown").addEventListener("click", () => {
+	docFont = Math.max(11, docFont - 1);
+	applyDocFont();
 });
+document.getElementById("docFontUp").addEventListener("click", () => {
+	docFont = Math.min(24, docFont + 1);
+	applyDocFont();
+});
+applyDocFont();
 
 // ---- Markdown ----
 export function renderMarkdown(text) {

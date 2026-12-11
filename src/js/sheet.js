@@ -23,9 +23,11 @@ function loadScore(data) {
 		drawUpToMeasureNumber: Number.MAX_SAFE_INTEGER, // draw all measures, up to the end of the sample
 		followCursor: true,
 	});
+	osmd.zoom = zoom;
 	osmd.load(data).then(function () {
 		window.osmd = osmd; // give access to osmd object in Browser console, e.g. for osmd.setOptions()
 		//console.log("e.target.result: " + e.target.result);
+		osmd.Zoom = zoom;
 		osmd.render();
 		let cursorsOptions = [
 			{ type: 0, color: "#33e02f", alpha: 0.5, follow: true },
@@ -78,3 +80,24 @@ export async function loadScoreFromUrl(url) {
 		loadScore(await res.text());
 	}
 }
+
+// ---zoom---
+let zoom = Number(localStorage.getItem("sheetZoom")) || 1;
+
+function showZoom() {
+	document.getElementById("zoomValue").textContent = Math.round(zoom * 100) + "%";
+}
+
+function setZoom(z) {
+	zoom = Math.min(2, Math.max(0.4, Math.round(z * 10) / 10));
+	localStorage.setItem("sheetZoom", String(zoom));
+	showZoom();
+	if (!osmd) return;
+	osmd.zoom = zoom;
+	osmd.render();
+	osmd.cursors?.forEach((c) => c.update?.()); // 重畫後把游標放回正確位置
+}
+
+document.getElementById("zoomOut").addEventListener("click", () => setZoom(zoom - 0.1));
+document.getElementById("zoomIn").addEventListener("click", () => setZoom(zoom + 0.1));
+showZoom();

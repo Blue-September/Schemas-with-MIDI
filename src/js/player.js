@@ -25,9 +25,6 @@ function solidToHollow(text) {
 	return String(text).replace(/./gu, (c) => SOLID_TO_HOLLOW[c] ?? c);
 }
 
-const LEAD_MS = 2000; // 提前多少毫秒顯示指示器：1秒
-const LINGER_MS = 2000; // 音符響了之後，數字再留多久
-
 export class Player {
 	// _INIT_
 	constructor(osmd) {
@@ -93,7 +90,6 @@ export class Player {
 		this.totalBeats = 0;
 		this.pickupBeats = 0; // 弱起長度（單位：四分音符拍）
 
-		this.hintModeSel = document.getElementById("hintModeSel");
 		this.cues = [];
 		this.measures = []; // [{ num, start }]：譜上的小節號、起點（拍）
 		this.indOwner = new Map(); // 之前已經有就不用重複
@@ -331,8 +327,6 @@ export class Player {
 		// 只排程「時間點 >= fromTime」的音符
 		const remainingNotes = this.playbackData.filter((note) => note.time >= fromTime);
 
-		const cueMode = this.hintModeSel.value === "cue";
-
 		remainingNotes.forEach((note) => {
 			const delta = (note.time - fromTime) * 1000 * bps;
 
@@ -340,34 +334,6 @@ export class Player {
 			const stringCh = STRING_CH[note.hand] ?? STRING_CH.R;
 			const holdTo = isNum ? (nextNumTime(note.hand, note.time) ?? note.time + note.dur * 2) : 0;
 			let usedString = false;
-
-			// 指示器：提前顯示，音符開始時清掉
-			let text;
-			if (!cueMode && note.pitch != 0) {
-				if (note.lyrics) text = solidToHollow(note.lyrics);
-
-				const showTimer = setTimeout(
-					() => {
-						this.indOwner.set(note.pitch, note);
-						setIndicator(note.pitch, text, note.hand);
-					},
-					Math.max(0, delta - LEAD_MS),
-				);
-
-				// 有數字的才多留一段時間，其他音符維持彈下去就清掉
-				const hideTimer = setTimeout(
-					() => {
-						// 同一個鍵若已經被後面的音符接手，就不要清掉它的提示
-						if (this.indOwner.get(note.pitch) === note) {
-							clearIndicator(note.pitch);
-							this.indOwner.delete(note.pitch);
-						}
-					},
-					delta + (note.lyrics ? LINGER_MS : 0),
-				);
-
-				this.timers.push(showTimer, hideTimer);
-			}
 
 			// note on
 			const onTimer = setTimeout(() => {
@@ -425,7 +391,7 @@ export class Player {
 			);
 			this.timers.push(t);
 		}
-		if (cueMode) this.scheduleCues(fromTime, bps);
+		this.scheduleCues(fromTime, bps);
 
 		const endTimer = setTimeout(
 			() => {

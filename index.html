@@ -15,10 +15,8 @@
 		<link rel="stylesheet" href="src/css/style.css" />
 		<script src="opensheetmusicdisplay.min.js"></script>
 	</head>
-	<body>
+	<body body class="nav-collapsed">
 		<h1>Schema</h1>
-
-		<body class="nav-collapsed"></body>
 
 		<div class="top-panel">
 			<button id="midiBtn">Enable MIDI</button>
@@ -27,14 +25,6 @@
 			<button id="playBtn">Play</button>
 			<button id="stopBtn">Stop</button>
 			<button id="stepBtn">Step</button>
-
-			<label>
-				數字顯示
-				<select id="hintModeSel">
-					<option value="rolling">滾動</option>
-					<option value="cue">區段</option>
-				</select>
-			</label>
 
 			<label>
 				<input type="checkbox" id="emphasisCb" />
@@ -48,13 +38,20 @@
 
 			<label>
 				<input type="checkbox" id="metroCb" />
-				節拍器
+				Metronome
 			</label>
 
 			<div class="bpm-control">
-				<label for="bpmSlider">速度: <span id="bpmValue">1.00x</span></label>
+				<label for="bpmSlider">Speed: <span id="bpmValue">1.00x</span></label>
 				<input type="range" id="bpmSlider" min="0.25" max="2" value="1" step="0.05" />
 			</div>
+
+			<span class="zoom-control">
+				Sheet
+				<button id="zoomOut" aria-label="Zoom out">−</button>
+				<span id="zoomValue">100%</span>
+				<button id="zoomIn" aria-label="Zoom in">+</button>
+			</span>
 		</div>
 
 		<div id="main">
@@ -62,14 +59,26 @@
 				<div id="scoreList"></div>
 			</nav>
 			<button id="navToggle">☰</button>
+			<button id="docToggle" aria-label="Open README" aria-expanded="false" aria-controls="docPane">
+				<svg class="icon-bulb" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+					<path d="M9 18h6" />
+					<path d="M10 22h4" />
+				</svg>
+				<span class="icon-close">✕</span>
+			</button>
 
 			<div id="workspace">
 				<div id="osmdContainer"></div>
-				<div id="splitter" role="separator" aria-orientation="vertical"></div>
-				<div id="docPane">
-					<div id="docContent"></div>
-				</div>
 			</div>
+
+			<aside id="docPane">
+				<div id="docTools">
+					<button id="docFontDown" aria-label="Smaller text">A−</button>
+					<button id="docFontUp" aria-label="Larger text">A+</button>
+				</div>
+				<div id="docContent"></div>
+			</aside>
 		</div>
 
 		<div id="piano"></div>

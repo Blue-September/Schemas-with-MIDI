@@ -37,14 +37,13 @@ h1 {
 	background: #ffffee;
 	min-height: 0;
 	display: flex;
-	--left-w: 60%;
 }
 
 #navToggle {
 	position: absolute;
 	top: 8px;
 	left: 8px;
-	z-index: 21; /* 比 #nav 高，才能蓋在上面 */
+	z-index: 25; /* 比 #nav 高，才能蓋在上面 */
 }
 
 body.nav-collapsed #nav {
@@ -151,7 +150,7 @@ body.nav-collapsed #nav {
 }
 
 #osmdContainer {
-	flex: 0 0 var(--left-w);
+	flex: 1;
 	min-width: 0;
 	min-height: 0;
 	overflow-y: auto;
@@ -159,32 +158,76 @@ body.nav-collapsed #nav {
 	position: relative;
 }
 
-/* 分界線 */
-#splitter {
-	flex: none;
-	width: 6px;
-	background: #ddd;
-	cursor: col-resize;
-	touch-action: none; /* 觸控時不要被當成捲動 */
-}
-
-#splitter:hover,
-body.dragging #splitter {
-	background: #3399ff;
-}
-
-body.dragging {
-	user-select: none; /* 拖曳時不要選到文字 */
-	cursor: col-resize;
-}
-
 /* 文件區 */
+#docToggle {
+	position: absolute;
+	top: 8px;
+	right: 20px; /* 讓開樂譜的捲軸 */
+	z-index: 25;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+}
+
+#docToggle .icon-close {
+	display: none;
+}
+
+#docToggle[aria-expanded="true"] .icon-bulb {
+	display: none;
+}
+
+#docToggle[aria-expanded="true"] .icon-close {
+	display: inline;
+}
+
 #docPane {
-	flex: 1;
-	min-width: 0;
-	min-height: 0;
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: min(33vw, 100%);
+	z-index: 20;
+	box-sizing: border-box;
+	padding-top: 44px; /* 讓出右上角的按鈕 */
 	display: flex;
 	flex-direction: column;
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(6px);
+	border-left: 1px solid rgba(0, 0, 0, 0.15);
+	visibility: visible;
+	transition:
+		transform 0.25s,
+		visibility 0s 0s;
+}
+
+#docTools {
+	position: absolute;
+	top: 8px;
+	left: 12px;
+	display: flex;
+	gap: 4px;
+}
+
+#docContent {
+	font-size: var(--doc-font, 15px);
+}
+
+#docContent pre,
+#docContent code {
+	font-size: 0.9em;
+}
+
+/* 預設就是收合：沒有 doc-open 才收起來 */
+body:not(.doc-open) #docPane {
+	transform: translateX(100%);
+	visibility: hidden;
+	transition:
+		transform 0.25s,
+		visibility 0s 0.25s; /* 等滑完才 hidden */
 }
 
 #docContent {
@@ -202,7 +245,12 @@ body.dragging {
 	margin: 1em 0 0.5em;
 }
 #docContent img {
+	display: block;
 	max-width: 100%;
+	max-height: 60vh; /* 高圖不會佔滿整個面板 */
+	height: auto;
+	object-fit: contain;
+	margin: 0.8em auto;
 }
 #docContent pre {
 	background: #f5f5f5;
@@ -371,7 +419,7 @@ body:not(.hint-color) {
 	position: fixed;
 	inset: 0;
 	pointer-events: none;
-	z-index: 15; /* 在樂譜上面、導覽列（20）下面 */
+	z-index: 22; /* 在樂譜上面、導覽列（20）下面 */
 }
 
 .fx-bar {
